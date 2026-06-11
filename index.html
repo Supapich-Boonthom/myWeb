@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Supapich</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* สั่งให้หน้าเว็บเลื่อนลงมาแบบนุ่มนวล (Smooth Scrolling) */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #ffffff;
+            overflow-x: hidden;
+            color: #334155;
+        }
+
+        /* กำหนดระยะเยื้องของเซกชันเมื่อคลิกลิงก์จากแถบนำทาง */
+        section {
+            scroll-margin-top: 90px;
+        }
+
+        /* CSS ไล่เฉดสีพิเศษสำหรับป้ายและตัวอักษรพาดหัว */
+        .gradient-badge {
+            background: linear-gradient(90deg, #2563eb 0%, #d946ef 100%);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 16px;
+            /* ขยาย padding ซ้ายขวาเล็กน้อยเพื่อให้ทรงโค้งมนดูสมดุล */
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb 0%, #db2777 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        /* ปรับแต่งปุ่มกดให้สวยงามโค้งมน */
+        .btn-custom-primary {
+            background-color: #2563eb;
+            color: white;
+            font-weight: 600;
+            padding: 12px 32px;
+            border-radius: 8px;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-custom-primary:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-custom-outline {
+            background-color: transparent;
+            color: #0f172a;
+            font-weight: 600;
+            padding: 12px 32px;
+            border-radius: 8px;
+            border: 1.5px solid #cbd5e1;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-custom-outline:hover {
+            background-color: #f8fafc;
+            border-color: #2563eb;
+            color: #2563eb;
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+        }
+
+        /* ตกแต่งโปรไฟล์วงกลมตรงกลาง */
+        .hero-avatar-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 0 auto;
+        }
+
+        .hero-avatar-container::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            right: -6px;
+            bottom: -6px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb 0%, #d946ef 100%);
+            z-index: -1;
+            opacity: 0.85;
+            animation: rotate-gradient 6s infinite linear;
+        }
+
+        /* แสงฟุ้งเบลอหลังรูปโปรไฟล์ (Glow Aura) */
+        .hero-avatar-container::after {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            right: -12px;
+            bottom: -12px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb 0%, #d946ef 100%);
+            z-index: -2;
+            opacity: 0.65;
+            filter: blur(25px);
+            animation: rotate-gradient 6s infinite linear;
+        }
+
+        .hero-avatar {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid #ffffff;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease;
+        }
+
+        .hero-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes rotate-gradient {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+
+
+        /* ตกแต่งการ์ดติดต่อสื่อสาร */
+        .contact-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-color: #e2e8f0;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            background-color: #ffffff !important;
+            border-color: #2563eb !important;
+        }
+
+        .contact-icon i {
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .contact-card:hover .contact-icon i {
+            transform: scale(1.15);
+        }
+
+        /* ตกแต่ง Carousel คอนเซปต์กระจกแก้ว (Glassmorphic Carousel Cap) */
+        .carousel-caption-glass {
+            position: absolute;
+            bottom: 40px;
+            left: 8%;
+            right: 8%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            padding: 24px;
+            color: #0f172a;
+            text-align: left;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-caption-glass h5 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .carousel-caption-glass p {
+            font-size: 0.95rem;
+            color: #475569;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* ตกแต่งปุ่ม Indicators ของ Carousel ให้ดูทันสมัยขึ้น */
+        .carousel-indicators [data-bs-target] {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #2563eb;
+            border: 2px solid transparent;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-indicators .active {
+            width: 28px;
+            border-radius: 6px;
+            background-color: #2563eb;
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-caption-glass {
+                bottom: 20px;
+                left: 5%;
+                right: 5%;
+                padding: 16px;
+            }
+
+            .carousel-caption-glass h5 {
+                font-size: 1.1rem;
+            }
+
+            .carousel-caption-glass p {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* ตกแต่งทักษะวงกลมเรตเปอร์เซ็นต์ (Circular Skill Progress) */
+        .skill-circle-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+            height: 100%;
+        }
+
+        .skill-circle-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.06);
+            border-color: #2563eb;
+        }
+
+        .skill-circle-wrapper {
+            position: relative;
+            width: 110px;
+            height: 110px;
+        }
+
+        .skill-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.4s ease;
+        }
+
+        .skill-circle-card:hover .skill-circle {
+            transform: rotate(15deg);
+        }
+
+        .skill-circle-inner {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .skill-percent {
+            font-size: 1.2rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .skill-circle-card:hover .skill-percent {
+            opacity: 1;
+        }
+
+        /* เส้นคั่นหัวข้อไล่เฉดสีตามธีม (Theme Gradient Divider) */
+        .theme-divider {
+            width: 250px;
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb 0%, #d946ef 100%);
+            border-radius: 50px;
+            margin: 15px auto 0 auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="home" class="navbar navbar-expand-lg bg-transparent navbar-light py-3 fixed-top bg-white bg-opacity-75"
+        style="backdrop-filter: blur(8px);">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#home" style="font-size: 1.5rem;">My Profile</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-5 d-flex align-items-center" style="min-height: 85vh; padding-top: 120px !important;">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-12 col-lg-8">
+                    <!-- Profile Picture (วงกลมอยู่ตรงกลาง) -->
+                    <div class="hero-avatar-container mb-4">
+                        <img src="img/pic2.png" class="hero-avatar" alt="Supapich Boonthom">
+                    </div>
+
+                    <div class="mb-3">
+                        <span class="gradient-badge">Computer Science Student</span>
+                    </div>
+
+                    <h1 class="display-3 mb-4 gradient-text" style="line-height: 1.2;">ศุภาพิชญ์ บุญถม</h1>
+
+
+
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="#projects" class="btn btn-custom-primary">ดูผลงาน</a>
+                        <a href="#contact" class="btn btn-custom-outline">ติดต่อฉัน</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-5 bg-light">
+        <div class="container" style="max-width: 1150px;">
+            <div class="row g-5 align-items-stretch">
+                <!-- ฝั่งซ้าย: About Me -->
+                <div class="col-12 col-lg-6">
+                    <div class="text-center mb-4">
+                        <h2 class="display-5 fw-bold gradient-text mb-2">About Me</h2>
+                        <div class="theme-divider mb-4"></div>
+                    </div>
+                    <div class="bg-white p-4 p-md-5 shadow-sm rounded-4 text-secondary fs-6 h-80"
+                        style="border: 1px solid #e2e8f0; line-height: 1.8;">
+                        <p class="mb-3">
+                            · ปัจจุบันศึกษาอยู่ในระดับปริญญาตรีชั้นปีที่ 2 <strong>สาขาวิทยาการคอมพิวเตอร์
+                                มหาวิทยาลัยราชภัฏศรีสะเกษ</strong>
+
+                            <br>· มีความสนใจในด้านเทคโนโลยีและการเขียนเว็บไซต์ ชอบเรียนรู้สิ่งใหม่ๆ
+                            เพื่อพัฒนาทักษะของตัวเอง
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- ฝั่งขวา: My Skills -->
+                <div class="col-12 col-lg-6 text-center" id="skills" style="scroll-margin-top: 110px;">
+                    <div class="text-center mb-4">
+                        <h2 class="display-5 fw-bold gradient-text mb-2">My Skills</h2>
+                        <div class="theme-divider mb-4"></div>
+                    </div>
+
+                    <div class="row row-cols-2 g-3 justify-content-center">
+                        <!-- HTML5 / CSS3 -->
+                        <div class="col">
+                            <div class="skill-circle-card p-4 text-center">
+                                <div class="skill-circle-wrapper mx-auto mb-3">
+                                    <div class="skill-circle"
+                                        style="background: conic-gradient(#dc2626 20%, #f1f5f9 0);">
+                                        <div class="skill-circle-inner">
+                                            <span class="skill-percent fw-bold" style="color: #dc2626;">20%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h5 class="fw-bold text-dark mb-0 fs-6">HTML5 / CSS3</h5>
+                            </div>
+                        </div>
+
+                        <!-- Bootstrap 5 -->
+                        <div class="col">
+                            <div class="skill-circle-card p-4 text-center">
+                                <div class="skill-circle-wrapper mx-auto mb-3">
+                                    <div class="skill-circle"
+                                        style="background: conic-gradient(#7c3aed 15%, #f1f5f9 0);">
+                                        <div class="skill-circle-inner">
+                                            <span class="skill-percent fw-bold" style="color: #7c3aed;">15%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h5 class="fw-bold text-dark mb-0 fs-6">Bootstrap 5</h5>
+                            </div>
+                        </div>
+
+                        <!-- Python -->
+                        <div class="col">
+                            <div class="skill-circle-card p-4 text-center">
+                                <div class="skill-circle-wrapper mx-auto mb-3">
+                                    <div class="skill-circle"
+                                        style="background: conic-gradient(#0284c7 20%, #f1f5f9 0);">
+                                        <div class="skill-circle-inner">
+                                            <span class="skill-percent fw-bold" style="color: #0284c7;">20%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h5 class="fw-bold text-dark mb-0 fs-6">Python</h5>
+                            </div>
+                        </div>
+
+                        <!-- JavaScript -->
+                        <div class="col">
+                            <div class="skill-circle-card p-4 text-center">
+                                <div class="skill-circle-wrapper mx-auto mb-3">
+                                    <div class="skill-circle"
+                                        style="background: conic-gradient(#ea580c 15%, #f1f5f9 0);">
+                                        <div class="skill-circle-inner">
+                                            <span class="skill-percent fw-bold" style="color: #ea580c;">15%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h5 class="fw-bold text-dark mb-0 fs-6">JavaScript</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section id="projects" class="py-5 bg-white">
+        <div class="container" style="max-width: 850px;">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold gradient-text mb-2">My Projects</h2>
+                <div class="theme-divider mb-4"></div>
+            </div>
+
+            <div id="projectCarousel" class="carousel carousel-dark slide carousel-fade shadow" data-bs-ride="carousel"
+                style="border-radius: 24px; overflow: hidden; border: 1px solid #e2e8f0;">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#projectCarousel" data-bs-slide-to="0" class="active"
+                        aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#projectCarousel" data-bs-slide-to="1"
+                        aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#projectCarousel" data-bs-slide-to="2"
+                        aria-label="Slide 3"></button>
+                </div>
+                <div class="carousel-inner">
+                    <!-- slide 1 -->
+                    <div class="carousel-item active" data-bs-interval="4000">
+                        <div class="position-relative">
+                            <img src="img/robo.jpg" class="d-block w-100 object-fit-cover"
+                                alt="Web Portfolio Development" style="height: 480px;">
+                            <div class="carousel-caption-glass">
+
+                                <h5 class="fw-bold">Robotics 2025</h5>
+                                <p>ได้รับหน้าที่เป็นฝ่ายเก็บข้อมูลแบบสอบถามในงานโรโบติกประจำปี พ.ศ.2568
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- slide 2 -->
+                    <div class="carousel-item" data-bs-interval="4000">
+                        <div class="position-relative">
+                            <img src="img/siket.jpg" class="d-block w-100 object-fit-cover"
+                                alt="UI/UX Application Design" style="height: 480px;">
+                            <div class="carousel-caption-glass">
+
+                                <h5 class="fw-bold">Siket Game 2026</h5>
+                                <p>ได้รับหน้าที่ฝ่ายประมวลผลข้อมูลการแข่งขันในงานศรีเกษเกมส์ครั้งที่ 47 ประจำปี พ.ศ.2569
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- slide 3 -->
+                    <div class="carousel-item" data-bs-interval="4000">
+                        <div class="position-relative">
+                            <img src="img/odos.jpg" class="d-block w-100 object-fit-cover"
+                                alt="Logic & Algorithm Assignment" style="height: 480px;">
+                            <div class="carousel-caption-glass">
+
+                                <h5 class="fw-bold">Odos summer camp 2026</h5>
+                                <p>ได้รับทุนรัฐบาลในโครงการโอดอสรุ่นที่ 2
+                                    ไปเข้าร่วมค่ายฤดูร้อนที่ประเทศสหรัฐอเมริกาเป็นเวลา 1 เดือน</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#projectCarousel"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true" style="filter: invert(1);"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#projectCarousel"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true" style="filter: invert(1);"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+    <section id="contact" class="py-5 bg-light text-center">
+        <div class="container" style="max-width: 700px;">
+            <h2 class="display-5 fw-bold gradient-text mb-2">Contact Me</h2>
+            <div class="theme-divider mb-4"></div>
+
+            <div class="bg-white p-4 shadow-sm rounded-4" style="border: 1px solid #e2e8f0;">
+                <div class="row g-3 justify-content-center">
+                    <!-- Email -->
+                    <div class="col-12 col-md-4">
+                        <a href="mailto:supapich.b@gmail.com"
+                            class="text-decoration-none d-block p-3 border rounded-3 bg-light contact-card">
+                            <div class="contact-icon text-danger mb-2">
+                                <i class="bi bi-envelope-fill fs-2"></i>
+                            </div>
+                            <strong class="text-dark d-block mb-1">Email</strong>
+                            <span class="text-secondary small text-break">pattarawadee@gmail.com</span>
+                        </a>
+                    </div>
+                    <!-- Facebook -->
+                    <div class="col-12 col-md-4">
+                        <a href="https://www.facebook.com/tonkao2549" target="_blank"
+                            class="text-decoration-none d-block p-3 border rounded-3 bg-light contact-card">
+                            <div class="contact-icon text-primary mb-2">
+                                <i class="bi bi-facebook fs-2"></i>
+                            </div>
+                            <strong class="text-dark d-block mb-1">Facebook</strong>
+                            <span class="text-secondary small text-break">Ton Supapich</span>
+                        </a>
+                    </div>
+                    <!-- GitHub -->
+                    <div class="col-12 col-md-4">
+                        <a href="https://github.com/Supapich-Boonthom" target="_blank"
+                            class="text-decoration-none d-block p-3 border rounded-3 bg-light contact-card">
+                            <div class="contact-icon text-dark mb-2">
+                                <i class="bi bi-github fs-2"></i>
+                            </div>
+                            <strong class="text-dark d-block mb-1">GitHub</strong>
+                            <span class="text-secondary small text-break">Supapich-Boonthom</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white text-center py-4 fs-7">
+        <div class="container">
+            <p class="mb-1" style="font-size: 0.9rem; letter-spacing: 0.5px;">&copy; 2026 Supapich Boonthom. All Rights
+                Reserved.</p>
+            <small class="text-muted">Designed and Developed with Bootstrap 5</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
